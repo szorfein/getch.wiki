@@ -1,8 +1,75 @@
 # Network
+Here how you can enable the network on.
++ [Wifi](#wifi)
++ [Ethernet](#ethernet)
++ [Test](#test)
 
-Here how you can enable the network.
+## Wifi
+Found your wifi card.
 
-## Configure
+    # ip a
+    ---
+    5: wlan0: ---
+
+Start the iwd daemon
+
+    # systemctl start iwd
+
+Use iwctl to connect on your wifi box
+
+    # iwctl --passphrase passphrase station wlan0 connect SSID
+
+#### Configure
+
+    # nano /etc/systemd/network/50-dhcp.network
+
+```
+[Match]
+Name=wl*
+
+[Network]
+DHCP=yes
+```
+
+    # nano /etc/systemd/resolved.conf
+
+```
+[Resolve]
+DNS = 1.1.1.1
+```
+
+#### Service
+
+    # systemctl start systemd-networkd
+    # systemctl start systemd-resolved
+
+Enable service for the next reboot
+
+    # systemctl enable systemd-networkd
+    # systemctl enable systemd-resolved
+    # systemctl enable iwd
+
+## Ethernet 
+
+#### Configure
+
+    # nano /etc/systemd/network/50-dhcp.network
+
+```
+[Match]
+Name=en*
+
+[Network]
+DHCP=yes
+```
+
+    # nano /etc/systemd/resolved.conf
+
+    # systemctl enable iwd
+
+## Ethernet 
+
+#### Configure
 
     # nano /etc/systemd/network/50-dhcp.network
 
@@ -21,7 +88,7 @@ DHCP=yes
 DNS = 1.1.1.1
 ```
 
-## Start service
+#### Start service
 
     # systemctl start systemd-networkd
     # systemctl enable systemd-networkd
