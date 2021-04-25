@@ -14,9 +14,9 @@ And update Grub
 
 Or systemd-boot
 
-    # mount /boot/efi
-    # cp /boot/vmlinux-<VERSION>-gentoo-x86_64 /boot/efi/vmlinuz
-    # bootctl --path /boot/efi update
+    # mount /efi
+    # cp /boot/vmlinux-<VERSION>-gentoo-x86_64 /efi/vmlinuz
+    # bootctl --path /efi update
 
 ## Genkernel
 If you use an encrypted system, LVM or ZFS, you can use `genkernel` to recompile your kernel and your initramfs.
@@ -28,13 +28,13 @@ Getch has alrealy configure the file `/etc/genkernel.conf` for your system.
 ## Update Systemd-boot
 For systemd-boot (all UEFI system), you need to copy the kernel and the initramfs to the `esp` (/boot/efi).
 
-    # mount /boot/efi
-    # cp /boot/vmlinux-<VERSION>-gentoo-x86_64 /boot/efi/vmlinuz
-    # cp /boot/initramfs-<VERSION>-gentoo-x86_64.img /boot/efi/initramfs
+    # mount /efi
+    # cp /boot/vmlinux-<VERSION>-gentoo-x86_64 /efi/vmlinuz
+    # cp /boot/initramfs-<VERSION>-gentoo-x86_64.img /efi/initramfs
 
 And update with `bootctl`
 
-    # bootctl --path /boot/efi update
+    # bootctl --path /efi update
 
 It should be enought.
 
